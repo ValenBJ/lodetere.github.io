@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lo de Tere | Bodegón Histórico</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        "serif": ["Playfair Display", "serif"],
+                        "sans": ["Lato", "sans-serif"]
+                    },
+                    colors: {
+                        borgoña: {
+                            DEFAULT: '#551923',
+                            oscuro: '#2c0d12'
+                        },
+                        crema: {
+                            DEFAULT: '#f3efe9',
+                            oscuro: '#e3dfd7',
+                        },
+                        dorado: '#b78c4d',
+                        texto: {
+                            oscuro: '#3b3230',
+                            claro: '#6b605e'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body { overflow-x: hidden; }
+        .no-scroll { overflow-y: hidden; }
+    </style>
+</head>
+
+<body class="bg-crema font-sans text-texto-claro antialiased selection:bg-borgoña selection:text-white">
+
+    <header class="fixed top-0 w-full z-50 bg-borgoña text-white shadow-md transition-all duration-300">
+        <div class="flex justify-between items-center px-6 md:px-16 py-4 md:py-5 max-w-[1400px] mx-auto">
+            <h1 class="font-serif text-2xl md:text-3xl font-bold tracking-wide cursor-pointer">Lo de Tere</h1>
+            
+            <nav class="hidden md:flex gap-8 font-sans text-xs tracking-[0.15em] uppercase text-white/90 font-bold">
+                <a href="#inicio" class="hover:text-dorado transition-colors">Inicio</a>
+                <a href="#historia" class="hover:text-dorado transition-colors">Nuestra Historia</a>
+                <a href="#gastronomia" class="hover:text-dorado transition-colors">Gastronomía</a>
+                <a href="#cava" class="hover:text-dorado transition-colors">La Cava</a>
+                <a href="#contacto" class="hover:text-dorado transition-colors">Contacto</a>
+            </nav>
+
+            <button id="btn-menu" class="md:hidden text-white focus:outline-none p-1">
+                <span class="material-symbols-outlined text-3xl">menu</span>
+            </button>
+        </div>
+    </header>
+
+    <div id="mobile-menu" class="fixed inset-0 bg-borgoña-oscuro z-[60] transform translate-x-full transition-transform duration-300 flex flex-col items-center justify-center space-y-8 md:hidden">
+        <button id="btn-close-menu" class="absolute top-5 right-6 text-white p-2">
+            <span class="material-symbols-outlined text-4xl">close</span>
+        </button>
+        <a href="#inicio" class="mobile-link text-white text-xl font-sans tracking-[0.2em] uppercase font-bold hover:text-dorado">Inicio</a>
+        <a href="#historia" class="mobile-link text-white text-xl font-sans tracking-[0.2em] uppercase font-bold hover:text-dorado">Nuestra Historia</a>
+        <a href="#gastronomia" class="mobile-link text-white text-xl font-sans tracking-[0.2em] uppercase font-bold hover:text-dorado">Gastronomía</a>
+        <a href="#cava" class="mobile-link text-white text-xl font-sans tracking-[0.2em] uppercase font-bold hover:text-dorado">La Cava</a>
+        <a href="#contacto" class="mobile-link text-white text-xl font-sans tracking-[0.2em] uppercase font-bold hover:text-dorado">Contacto</a>
+    </div>
+
+    <main class="pt-[68px] md:pt-[76px]">
+        
+        <section id="inicio" class="relative h-[90vh] min-h-[500px] flex flex-col items-center justify-center text-center px-6 overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img class="w-full h-full object-cover" alt="Interior de restaurante antiguo" src="fotos/fondo inicio.webp"/>
+                <div class="absolute inset-0 bg-borgoña/85"></div>
+            </div>
+            
+            <div class="relative z-10 max-w-3xl flex flex-col items-center mt-[-30px]">
+                <span data-aos="fade-down" data-aos-duration="1000" class="text-dorado text-xs md:text-sm tracking-[0.2em] md:tracking-[0.25em] uppercase font-bold mb-4 md:mb-6">Barrio Alberdi - Rosario</span>
+                <h2 data-aos="zoom-in" data-aos-duration="1200" data-aos-delay="200" class="font-serif text-4xl md:text-6xl lg:text-7xl text-white font-bold leading-[1.1] mb-6 drop-shadow-lg px-2">
+                    Tradición, sabor y<br>buenos vinos
+                </h2>
+                <p data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400" class="text-white/90 text-base md:text-xl font-light max-w-2xl mb-8 md:mb-10 leading-relaxed px-4">
+                    De un café por la mañana a una cena inolvidable en nuestra cava subterránea. Vení a descubrir el clásico bodegón rosarino.
+                </p>
+                <div data-aos="fade-up" data-aos-duration="1000" data-aos-delay="600" class="flex flex-col sm:flex-row gap-4 sm:gap-6 w-full sm:w-auto px-6 sm:px-0">
+                    <button class="bg-dorado text-white py-3 px-8 text-sm font-bold tracking-widest uppercase hover:bg-yellow-600 transition-colors shadow-lg w-full sm:w-auto">
+                        Ver Menú
+                    </button>
+                    <button class="border border-dorado text-dorado py-3 px-8 text-sm font-bold tracking-widest uppercase hover:bg-dorado hover:text-white transition-colors w-full sm:w-auto bg-borgoña/30 md:bg-transparent">
+                        Reservar una mesa
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="historia" class="py-16 md:py-24 px-6 md:px-16 bg-crema overflow-hidden">
+            <div class="max-w-[1200px] mx-auto flex flex-col lg:flex-row gap-10 lg:gap-16 items-center">
+                <div data-aos="fade-right" data-aos-duration="1200" class="w-full lg:w-1/2">
+                    <img src="fotos/frente lo de tere.jpg" alt="Fachada de la casona histórica" class="w-full h-[400px] md:h-auto rounded-sm shadow-xl object-cover aspect-square md:aspect-[4/5]"/>
+                </div>
+                <div data-aos="fade-left" data-aos-duration="1200" class="w-full lg:w-1/2 flex flex-col justify-center">
+                    <span class="text-dorado text-xs tracking-[0.2em] uppercase font-bold mb-3 md:mb-4">Nuestra Historia</span>
+                    <h3 class="font-serif text-3xl md:text-4xl text-texto-oscuro font-bold mb-6">Una casona con alma</h3>
+                    
+                    <p class="text-texto-claro text-base md:text-lg mb-5 leading-relaxed">
+                        Ubicados en una histórica casona rosarina, en Lo de Tere te invitamos a un viaje en el tiempo. Nuestro pasillo de fotografías antiguas cuenta la historia de nuestras raíces y el amor por la buena mesa.
+                    </p>
+                    <p class="text-texto-claro text-base md:text-lg mb-8 md:mb-10 leading-relaxed">
+                        Somos un punto de encuentro multifacético: ideales para venir en familia, con amigos o disfrutar de una velada romántica e íntima con música en vivo.
+                    </p>
+                    
+                    <div class="space-y-5">
+                        <div data-aos="fade-up" data-aos-delay="100" class="flex items-center gap-4">
+                            <div class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-crema-oscuro flex items-center justify-center text-borgoña shrink-0">
+                                <span class="material-symbols-outlined text-xl md:text-2xl">visibility</span>
+                            </div>
+                            <span class="text-texto-oscuro font-bold text-base md:text-lg">Ambiente cálido e histórico</span>
+                        </div>
+                        <div data-aos="fade-up" data-aos-delay="200" class="flex items-center gap-4">
+                            <div class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-crema-oscuro flex items-center justify-center text-borgoña shrink-0">
+                                <span class="material-symbols-outlined text-xl md:text-2xl">music_note</span>
+                            </div>
+                            <span class="text-texto-oscuro font-bold text-base md:text-lg">Música en vivo</span>
+                        </div>
+                        <div data-aos="fade-up" data-aos-delay="300" class="flex items-center gap-4">
+                            <div class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-crema-oscuro flex items-center justify-center text-borgoña shrink-0">
+                                <span class="material-symbols-outlined text-xl md:text-2xl">eco</span>
+                            </div>
+                            <span class="text-texto-oscuro font-bold text-base md:text-lg">Opciones vegetarianas y en Braille</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gastronomia" class="py-16 md:py-24 px-6 md:px-16 bg-white overflow-hidden">
+            <div class="max-w-[1200px] mx-auto text-center">
+                <span data-aos="fade-up" class="text-dorado text-xs tracking-[0.2em] uppercase font-bold mb-3 block">Nuestra Propuesta</span>
+                <h3 data-aos="fade-up" data-aos-delay="100" class="font-serif text-4xl md:text-5xl text-texto-oscuro font-bold mb-12 md:mb-16">Gastronomía</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 text-left mb-12 md:mb-16">
+                    <div data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000" class="flex flex-col group">
+                        <div class="overflow-hidden rounded-sm mb-5 shadow-md aspect-[4/3] md:aspect-auto md:h-80">
+                            <img src="fotos/merienda-desayuno.jpg" alt="Desayuno en la cafetería" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"/>
+                        </div>
+                        <h4 class="font-serif text-2xl text-texto-oscuro font-bold mb-3 group-hover:text-borgoña transition-colors">Cafetería</h4>
+                        <p class="text-texto-claro text-base md:text-lg leading-relaxed">
+                            Abrimos desde las 8:00 para acompañarte con los mejores desayunos y brunchs. El lugar perfecto para empezar el día con buena compañía.
+                        </p>
+                    </div>
+                    
+                    <div data-aos="fade-up" data-aos-delay="400" data-aos-duration="1000" class="flex flex-col group">
+                        <div class="overflow-hidden rounded-sm mb-5 shadow-md aspect-[4/3] md:aspect-auto md:h-80">
+                            <img src="fotos/asado2.jpg" alt="Parrilla y bodegón" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"/>
+                        </div>
+                        <h4 class="font-serif text-2xl text-texto-oscuro font-bold mb-3 group-hover:text-borgoña transition-colors">Bodegón y Parrilla</h4>
+                        <p class="text-texto-claro text-base md:text-lg leading-relaxed">
+                            Nuestra especialidad es la relación precio-calidad-cantidad. Platos contundentes con auténtico sabor casero. Desde pastas hasta cortes de parrilla.
+                        </p>
+                    </div>
+                </div>
+                
+                <button data-aos="zoom-in" class="bg-borgoña text-white py-4 px-10 text-sm font-bold tracking-widest uppercase hover:bg-[#3d1118] transition-colors inline-block shadow-lg w-full sm:w-auto">
+                    Descargar Menú (PDF)
+                </button>
+            </div>
+        </section>
+
+        <section id="cava" class="relative py-24 md:py-32 px-6 flex flex-col items-center justify-center text-center overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img class="w-full h-full object-cover" alt="Cava de vinos subterránea" src="https://images.unsplash.com/photo-1585553616435-2dc0a54e271d?q=80&w=1920&auto=format&fit=crop"/>
+                <div class="absolute inset-0 bg-borgoña/90"></div>
+            </div>
+            
+            <div class="relative z-10 max-w-3xl flex flex-col items-center">
+                <span data-aos="fade-down" class="material-symbols-outlined text-dorado text-4xl mb-3">wine_bar</span>
+                <span data-aos="fade-up" data-aos-delay="100" class="text-dorado text-xs tracking-[0.25em] uppercase font-bold mb-4">Lo de Tere Wines</span>
+                <h3 data-aos="zoom-in" data-aos-delay="200" class="font-serif text-4xl md:text-5xl text-white font-bold mb-6 md:mb-8">La Cava</h3>
+                
+                <p data-aos="fade-up" data-aos-delay="300" class="text-white/90 text-base md:text-xl font-light leading-relaxed mb-8 md:mb-10">
+                    El secreto mejor guardado de nuestra casona. Descendé a nuestra cava subterránea para vivir una experiencia exclusiva. Contamos con una cuidada selección de etiquetas de vinos boutique.
+                </p>
+                
+                <button data-aos="fade-up" data-aos-delay="400" class="border border-dorado text-dorado py-4 px-6 md:px-8 text-xs md:text-sm font-bold tracking-widest uppercase hover:bg-dorado hover:text-white transition-colors w-full sm:w-auto bg-borgoña/40 md:bg-transparent">
+                    Consultar por Catas y Eventos
+                </button>
+            </div>
+        </section>
+
+        <section id="contacto" class="py-16 md:py-24 px-6 md:px-16 bg-crema overflow-hidden">
+            <div class="max-w-[1200px] mx-auto">
+                <div data-aos="fade-up" class="text-center mb-12 md:mb-16">
+                    <span class="text-dorado text-xs tracking-[0.2em] uppercase font-bold mb-3 block">Vení a visitarnos</span>
+                    <h3 class="font-serif text-4xl md:text-5xl text-texto-oscuro font-bold">Contacto y Reservas</h3>
+                </div>
+                
+                <div class="flex flex-col lg:flex-row gap-12 lg:gap-16">
+                    <div class="w-full lg:w-1/2 space-y-8 md:space-y-10 flex flex-col justify-center">
+                        
+                        <div data-aos="fade-right" data-aos-delay="100" class="flex gap-4 md:gap-6">
+                            <div class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-crema-oscuro flex items-center justify-center text-borgoña shrink-0 mt-1">
+                                <span class="material-symbols-outlined text-xl md:text-2xl">location_on</span>
+                            </div>
+                            <div>
+                                <h4 class="font-serif text-xl md:text-2xl font-bold text-texto-oscuro mb-1 md:mb-2">Dirección</h4>
+                                <p class="text-texto-claro text-base md:text-lg">Calle Maciel 493, S2005<br>Barrio Alberdi, Rosario, Santa Fe</p>
+                            </div>
+                        </div>
+                        
+                        <div data-aos="fade-right" data-aos-delay="200" class="flex gap-4 md:gap-6">
+                            <div class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-crema-oscuro flex items-center justify-center text-borgoña shrink-0 mt-1">
+                                <span class="material-symbols-outlined text-xl md:text-2xl">schedule</span>
+                            </div>
+                            <div>
+                                <h4 class="font-serif text-xl md:text-2xl font-bold text-texto-oscuro mb-1 md:mb-2">Horarios</h4>
+                                <p class="text-texto-claro text-base md:text-lg">Lunes a Domingo<br>08:00 a 00:00 hs (Horario corrido)</p>
+                            </div>
+                        </div>
+                        
+                        <div data-aos="fade-right" data-aos-delay="300" class="flex gap-4 md:gap-6">
+                            <div class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-crema-oscuro flex items-center justify-center text-borgoña shrink-0 mt-1">
+                                <span class="material-symbols-outlined text-xl md:text-2xl">call</span>
+                            </div>
+                            <div>
+                                <h4 class="font-serif text-xl md:text-2xl font-bold text-texto-oscuro mb-1 md:mb-2">Reservas</h4>
+                                <p class="text-texto-claro text-base md:text-lg mb-3 md:mb-4">WhatsApp: +54 9 341 428-0420</p>
+                                <a href="https://wa.me/5493414280420" target="_blank" class="inline-block bg-borgoña text-white py-3 px-6 text-xs font-bold tracking-widest uppercase hover:bg-[#3d1118] transition-colors rounded-sm shadow-md">
+                                    Reservar por WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div data-aos="fade-right" data-aos-delay="400" class="flex gap-4 md:gap-6">
+                            <div class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-crema-oscuro flex items-center justify-center text-borgoña shrink-0 mt-1">
+                                <span class="material-symbols-outlined text-xl md:text-2xl">photo_camera</span>
+                            </div>
+                            <div>
+                                <h4 class="font-serif text-xl md:text-2xl font-bold text-texto-oscuro mb-1 md:mb-2">Redes</h4>
+                                <a href="#" class="text-texto-claro text-base md:text-lg hover:text-dorado transition-colors">@lodetere</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div data-aos="fade-left" data-aos-duration="1200" class="w-full lg:w-1/2 h-[350px] md:h-[500px] rounded-md overflow-hidden shadow-xl border border-crema-oscuro">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3349.95758123!2d-60.6923838!3d-32.8911142!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95b653603d350917%3A0x8085a8648e5ec267!2sLo%20De%20Tere!5e0!3m2!1ses-419!2sar!4v1700000000000!5m2!1ses-419!2sar" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-borgoña-oscuro text-crema pt-16 pb-8 border-t-4 border-dorado">
+        <div class="max-w-[1200px] mx-auto px-6 md:px-16 grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12 mb-10 md:mb-12 text-center md:text-left">
+            
+            <div data-aos="fade-up">
+                <h4 class="font-serif text-3xl text-dorado font-bold mb-4">Lo de Tere</h4>
+                <p class="text-crema/70 text-sm leading-relaxed mb-6">
+                    El clásico bodegón rosarino. De un café por la mañana a una cena inolvidable en nuestra cava subterránea. Tradición, sabor y la mejor atención de Barrio Alberdi.
+                </p>
+                <div class="flex gap-4 justify-center md:justify-start">
+                    <a href="#" class="w-10 h-10 rounded-full bg-crema/10 flex items-center justify-center hover:bg-dorado hover:text-borgoña-oscuro transition-all">
+                        <span class="material-symbols-outlined text-sm">photo_camera</span>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-crema/10 flex items-center justify-center hover:bg-dorado hover:text-borgoña-oscuro transition-all">
+                        <span class="material-symbols-outlined text-sm">facebook</span>
+                    </a>
+                </div>
+            </div>
+
+            <div data-aos="fade-up" data-aos-delay="100">
+                <h5 class="font-serif text-xl font-bold mb-5 md:mb-6 text-white">Enlaces Rápidos</h5>
+                <ul class="space-y-3 font-sans text-sm tracking-wider text-crema/70">
+                    <li><a href="#inicio" class="hover:text-dorado transition-colors">Inicio</a></li>
+                    <li><a href="#historia" class="hover:text-dorado transition-colors">Nuestra Historia</a></li>
+                    <li><a href="#gastronomia" class="hover:text-dorado transition-colors">Menú y Gastronomía</a></li>
+                    <li><a href="#cava" class="hover:text-dorado transition-colors">La Cava Subterránea</a></li>
+                    <li><a href="#contacto" class="hover:text-dorado transition-colors">Contacto y Reservas</a></li>
+                </ul>
+            </div>
+
+            <div data-aos="fade-up" data-aos-delay="200">
+                <h5 class="font-serif text-xl font-bold mb-5 md:mb-6 text-white">Visitanos</h5>
+                <ul class="space-y-4 font-sans text-sm text-crema/70 inline-block text-left">
+                    <li class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-dorado text-[20px]">location_on</span>
+                        <span>Maciel 493, S2005<br>Rosario, Santa Fe</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-dorado text-[20px]">schedule</span>
+                        <span>Lunes a Domingo<br>08:00 a 00:00 hs</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-dorado text-[20px]">call</span>
+                        <span>+54 9 341 428-0420</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-[1200px] mx-auto px-6 md:px-16 pt-8 border-t border-crema/10 text-center flex flex-col md:flex-row justify-between items-center text-xs text-crema/50 tracking-widest uppercase gap-4 md:gap-0">
+            <p>© 2026 Lo de Tere. Todos los derechos reservados.</p>
+            <p class="hover:text-dorado cursor-pointer transition-colors">Diseñado para la historia</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true, offset: 100, easing: 'ease-out-cubic' });
+        const btnMenu = document.getElementById('btn-menu');
+        const btnCloseMenu = document.getElementById('btn-close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        const body = document.body;
+        btnMenu.addEventListener('click', () => { mobileMenu.classList.remove('translate-x-full'); body.classList.add('no-scroll'); });
+        btnCloseMenu.addEventListener('click', () => { mobileMenu.classList.add('translate-x-full'); body.classList.remove('no-scroll'); });
+        mobileLinks.forEach(link => { link.addEventListener('click', () => { mobileMenu.classList.add('translate-x-full'); body.classList.remove('no-scroll'); }); });
+    </script>
+</body>
+</html>
